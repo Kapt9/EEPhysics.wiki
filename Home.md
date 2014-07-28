@@ -20,35 +20,15 @@ void onMessage(object sender, PlayerIOClient.Message m)
 
 PhysicsWorld will automatically start the physics simulation, once it gets init message.
 
-To get player's X and Y, you need to player's PhysicsPlayer object: `physicsWorld.GetPlayer(<playerID/Name>)`
+To get player's X and Y, you need to player's PhysicsPlayer object: `PhysicsPlayer player = physicsWorld.Players[<playerID>];`
 
-If you have Player class, you can store PhysicsPlayer in it.
-Inside the Player class make property for PhysicsPlayer. (eg. `public PhysicsPlayer Physics { get; set; }`)
-and then in case "add":
-
+If you have class for player, you probably want to create property to easily get it:
 ```C#
-case "add":
-    Player p = new Player(...);
-    p.Physics = physicsWorld.GetPlayer(m.GetInt(0));
-    // For this to work, make sure you have the 'physicsWorld.HandleMessage(m);' at the beginning of onMessage.
+public class Player
+{
+    ...
+    public PhysicsPlayer Physics { get { return physicsWorld.Players[<playerID>]; } }
 ```
-
-Because some add messages might arrive before init message and PhysicsWorld wont handle any messages until it has got init, you need to put this to case "init" unless you queue messages before init 
-
-and handle them later:
-
-```C#
-case "init":
-    // ...
-    foreach (Player p in players)
-    {
-        if (p.Physics == null)
-            p.Physics = physicsWorld.GetPlayer(p.ID);
-    }
-   // ...
-```
-
-And that's it, now it should be working.
 
 ## PhysicsPlayer
 PhysicsPlayer has properties for X and Y, X/Y speeds, coins, blue coins etc.: 
