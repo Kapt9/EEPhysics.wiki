@@ -30,6 +30,8 @@ public class Player
     public PhysicsPlayer Physics { get { return physicsWorld.Players[<playerID>]; } }
 ```
 
+PhysicsWorld also deserializes and updates foreground blocks, and you can get block id at X,Y with PhysicsWorld.GetTile(x, y). And PhysicsWorld.WorldKey is also parsed from init.
+
 ## PhysicsPlayer
 PhysicsPlayer has properties for X and Y, X/Y speeds, coins, blue coins etc.: 
 ```C#
