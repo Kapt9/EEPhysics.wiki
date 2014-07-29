@@ -43,8 +43,10 @@ double playerYSpeed = player.SpeedY;
 int playerCoins = player.Coins;
 int playerBlueCoins = player.BlueCoins;
 bool playerGodMode = player.InGodMode;
-bool playerSwitchState = player.Purple;
+bool playerPurpleSwitchState = player.Purple;
 bool playerIsBuildersClubMember = player.IsClubMember;
+int lastCheckpointX = player.LastCheckpointX;
+int lastCheckpointY = player.LastCheckpointY;
 ```
 
 And it has following events:
