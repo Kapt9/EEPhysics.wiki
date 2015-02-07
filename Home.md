@@ -2,7 +2,7 @@
 EEPhysics is a library that simulates EE player physics. It isn't EE API, so you need to handle everything else except physics yourself. Currently it doesn't support potions or zombies.
 
 # Getting started
-First, download or compile EEPhysics.dll. Add it as reference.
+First, download or compile EEPhysics.dll or get it from NuGet: `Install-Package EEPhysics`. Add it as reference.
 
 `using EEPhysics.dll;`
 
