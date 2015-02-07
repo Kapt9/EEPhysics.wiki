@@ -57,7 +57,14 @@ player.AddBlockEvent(4, delegate(PlayerEventArgs e)
    Console.WriteLine(e.Player.Name + " hit blockID 4 (gravity dot) at [" + e.BlockX + ", " + e.BlockY + "]");
 });
 ```
-There are also these events, but most of them can be done with AddBlockEvent, so they might get removed soon:
+To add events for player touching a block without being inside it, do:
+```C#
+player.AddBlockTouchEvent(10, delegate(PlayerEventArgs e)
+{
+   Console.WriteLine(e.Player.Name + " touched blue block at [" + e.BlockX + ", " + e.BlockY + "]");
+});
+```
+There are also these specific events, though most of them can be done with AddBlockEvent too:
 * OnHitCrown
 * OnHitCoin (called every time coin is touched, even if player has the coin already)
 * OnGetCoin (called only upon touching a coin for first time)
