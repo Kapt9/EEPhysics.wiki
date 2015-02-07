@@ -1,5 +1,5 @@
 # What is EEPhysics
-EEPhysics is a library that simulates EE player physics. It isn't EE API, so you need to handle everything else except physics yourself. Currently it doesn't support potions or zombies.
+EEPhysics is a helper library for simulating EE player physics. Currently it doesn't support potions or zombies.
 
 # Getting started
 First, download or compile EEPhysics.dll or get it from NuGet: `Install-Package EEPhysics`. Add it as reference.
@@ -18,9 +18,9 @@ void onMessage(object sender, PlayerIOClient.Message m)
     physicsWorld.HandleMessage(m);
 ```
 
-PhysicsWorld will automatically start the physics simulation, once it gets init message.
+PhysicsWorld will automatically start the physics simulation once it gets init message.
 
-To get player's X and Y, you need to player's PhysicsPlayer object: `PhysicsPlayer player = physicsWorld.Players[<playerID>];`
+To get player's X and Y you need player's PhysicsPlayer object: `PhysicsPlayer player = physicsWorld.Players[<playerID>];`
 
 If you have class for player, you probably want to create property to easily get it:
 ```C#
@@ -30,7 +30,7 @@ public class Player
     public PhysicsPlayer Physics { get { return physicsWorld.Players[<playerID>]; } }
 ```
 
-PhysicsWorld also deserializes and updates foreground blocks, and you can get block id at X,Y with PhysicsWorld.GetTile(x, y), and PhysicsWorld.WorldKey (derot) is parsed from init.
+PhysicsWorld also deserializes and updates foreground blocks and you can get block id at X,Y with PhysicsWorld.GetTile(x, y) and PhysicsWorld.WorldKey (derot) is parsed from init.
 
 ## PhysicsPlayer
 PhysicsPlayer has properties for X and Y, X/Y speeds, coins, blue coins etc.: 
