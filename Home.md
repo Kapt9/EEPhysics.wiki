@@ -1,5 +1,5 @@
 # What is EEPhysics
-EEPhysics is a helper library for simulating EE player physics. Currently it doesn't support potions or zombies.
+EEPhysics is a helper library for simulating EE player physics. Movement messages from Everybody Edits contain latest X and Y where player pressed or stopped pressing a key. With this library, you can get position in real time because it simulates all movements, and also add various events, eg. touching certain block. Currently it doesn't support potions or zombies.
 
 # Getting started
 First, download or compile EEPhysics.dll or get it from NuGet: `Install-Package EEPhysics`. Add it as reference.
