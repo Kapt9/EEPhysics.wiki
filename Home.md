@@ -1,5 +1,5 @@
 # What is EEPhysics
-EEPhysics is a helper library for simulating EE player physics. Movement messages from Everybody Edits contain latest X and Y where player pressed or stopped pressing a key. With this library, you can get position in real time because it simulates all movements, and also add various events, eg. touching certain block. Currently it doesn't support potions or zombies.
+EEPhysics is a helper library for simulating EE player physics. Movement messages from Everybody Edits contain latest X and Y where player pressed or stopped pressing a key. With this library, you can get position in real time because it simulates all movements, and also add various events, eg. touching certain block.
 
 # Getting started
 First, download or compile EEPhysics.dll or get it from NuGet: `Install-Package EEPhysics`. Add it as reference.
@@ -30,7 +30,7 @@ public class Player
     public PhysicsPlayer Physics { get { return physicsWorld.Players[<playerID>]; } }
 ```
 
-PhysicsWorld also deserializes and updates foreground blocks and you can get block id at X,Y with PhysicsWorld.GetTile(x, y) and PhysicsWorld.WorldKey (derot) is parsed from init.
+PhysicsWorld also deserializes and updates foreground blocks and you can get block id at layer,X,Y with PhysicsWorld.GetTile(layer, x, y) and PhysicsWorld.WorldKey (derot) is parsed from init.
 
 ## PhysicsPlayer
 PhysicsPlayer has properties for X and Y, X/Y speeds, coins, blue coins etc.: 
@@ -43,8 +43,7 @@ double playerYSpeed = player.SpeedY;
 int playerCoins = player.Coins;
 int playerBlueCoins = player.BlueCoins;
 bool playerGodMode = player.InGodMode;
-bool playerPurpleSwitchState = player.Purple;
-bool playerIsBuildersClubMember = player.IsClubMember;
+bool playerPurpleSwitchState = player.GetSwitchState(<switch ID>);
 int lastCheckpointX = player.LastCheckpointX;
 int lastCheckpointY = player.LastCheckpointY;
 ```
@@ -57,7 +56,7 @@ player.AddBlockEvent(4, delegate(PlayerEventArgs e)
    Console.WriteLine(e.Player.Name + " hit blockID 4 (gravity dot) at [" + e.BlockX + ", " + e.BlockY + "]");
 });
 ```
-To add events for player touching a block without being inside it, do:
+To add events for player touching a block without being inside/overlapping it, do:
 ```C#
 player.AddBlockTouchEvent(10, delegate(PlayerEventArgs e)
 {
